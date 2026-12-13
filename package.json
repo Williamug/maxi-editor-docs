@@ -1,0 +1,17 @@
+{
+  "name": "maxi-editor-docs",
+  "private": true,
+  "type": "module",
+  "description": "The MaxiEditor documentation site, served by Cloudflare Workers static assets.",
+  "scripts": {
+    "dev": "wrangler dev --port 8150",
+    "deploy": "wrangler deploy",
+    "sync": "node scripts/sync.mjs",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.66.0",
+    "wrangler": "^4.86.0"
+  }
+}

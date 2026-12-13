@@ -1,0 +1,16 @@
+# Tooling files that aren't part of the published site.
+# (index.html, manifest.json, content/, assets/, robots.txt and LICENSE are.)
+wrangler.jsonc
+.assetsignore
+.git
+.gitignore
+.github
+node_modules
+/package.json
+/package-lock.json
+scripts
+tests
+playwright.config.js
+/README.md
+.wrangler
+content/.source

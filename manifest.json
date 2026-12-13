@@ -1,0 +1,32 @@
+{
+  "title": "MaxiEditor Documentation",
+  "description": "How to use MaxiEditor, the rich text editor that works with plain forms, Laravel Livewire, React, Vue and Svelte.",
+  "home": { "title": "Overview", "slug": "index", "file": "content/README.md", "description": "All the MaxiEditor guides." },
+  "sections": [
+    {
+      "title": "Getting Started",
+      "slug": "getting-started",
+      "items": [
+        { "title": "Getting started", "slug": "getting-started", "file": "content/GETTING_STARTED.md", "description": "Install, create an editor, save and show content, and choose the toolbar." },
+        { "title": "Forms", "slug": "forms", "file": "content/FORMS.md", "description": "Forms with no JavaScript, validation, Alpine.js, image uploads and cleaning HTML on the server." }
+      ]
+    },
+    {
+      "title": "Integrations",
+      "slug": "integrations",
+      "items": [
+        { "title": "Laravel & Livewire", "slug": "laravel", "file": "content/LARAVEL.md", "description": "The Composer package: wire:model, image uploads, Blade forms, a tutorial and troubleshooting." },
+        { "title": "React, Vue & Svelte", "slug": "frameworks", "file": "content/FRAMEWORKS.md", "description": "Components for React, Vue and Svelte, with Next.js, Nuxt and SvelteKit." }
+      ]
+    },
+    {
+      "title": "Reference",
+      "slug": "reference",
+      "items": [
+        { "title": "API reference", "slug": "api", "file": "content/API.md", "description": "Every option, toolbar item, method, command, event and CSS variable." },
+        { "title": "Keyboard shortcuts", "slug": "keyboard-shortcuts", "file": "content/KEYBOARD_SHORTCUTS.md", "description": "Shortcuts, Markdown shortcuts and the slash menu." },
+        { "title": "Accessibility", "slug": "accessibility", "file": "content/ACCESSIBILITY.md", "description": "What the editor does for keyboard and screen-reader users." }
+      ]
+    }
+  ]
+}

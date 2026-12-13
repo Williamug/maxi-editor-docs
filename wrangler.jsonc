@@ -1,0 +1,14 @@
+{
+  // Cloudflare Workers static assets for the MaxiEditor docs.
+  //
+  // Serves this folder as static files and, for any path that isn't a real
+  // file (/forms, /api...), falls back to index.html so the client-side
+  // router can render it. (Cloudflare rejects the equivalent _redirects rule
+  // as an infinite loop.)
+  "name": "maxi-editor-docs",
+  "compatibility_date": "2026-05-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "single-page-application"
+  }
+}
