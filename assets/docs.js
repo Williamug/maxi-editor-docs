@@ -29,6 +29,31 @@
   // Code fence languages highlight.js doesn't know, and the ones to use instead
   const LANG_ALIASES = { blade: "xml", vue: "xml", svelte: "xml", jsx: "javascript", tsx: "typescript", jsonc: "json", env: "bash" };
 
+  // The website's address, worked out from this site's own address, so the
+  // "Website" link works on any deploy without editing anything:
+  //   maxi-editor-docs.<account>.workers.dev  ->  maxi-editor.<account>.workers.dev
+  //   127.0.0.1 or localhost (npm run dev)  ->  http://127.0.0.1:8151 (the website's npm run dev)
+  //   docs.example.com  ->  https://example.com
+  // Set SITE_URL to override it. Without JavaScript, the link goes to GitHub.
+  const SITE_URL = "";
+
+  function siteUrlFor(location) {
+    const host = location.hostname;
+    if (host === "localhost" || host === "127.0.0.1") return "http://127.0.0.1:8151";
+    if (host.endsWith(".workers.dev")) {
+      // <worker>.<account>.workers.dev, or a preview: <version>-<worker>.<account>.workers.dev
+      const labels = host.split(".");
+      labels[0] = "maxi-editor";
+      return "https://" + labels.join(".");
+    }
+    return "https://" + host.replace(/^docs\./, "");
+  }
+  // For the tests
+  window.maxiDocs = { siteUrlFor };
+
+  const siteLink = document.getElementById("siteLink");
+  if (siteLink) siteLink.href = (SITE_URL || siteUrlFor(location)).replace(/\/$/, "") + "/";
+
   /* --- state ------------------------------------------------------------- */
   let manifest = null;
   let routes = new Map(); // slug -> page {title, file, slug, section}

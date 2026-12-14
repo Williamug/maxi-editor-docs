@@ -85,3 +85,19 @@ for (const theme of ['light', 'dark']) {
     expect(results.violations.map(v => `${v.id}: ${v.nodes.slice(0, 3).map(n => n.target.join(' ')).join(', ')}`)).toEqual([]);
   });
 }
+
+test('the Website link goes to the website, worked out from this address', async ({ page }) => {
+  await page.goto('/');
+  // Locally (npm run dev on 127.0.0.1:8150), the website's own dev server
+  await expect(page.locator('#siteLink')).toHaveAttribute('href', 'http://127.0.0.1:8151/');
+
+  const cases = {
+    'maxi-editor-docs.acme.workers.dev': 'https://maxi-editor.acme.workers.dev',
+    'a1b2c3d4-maxi-editor-docs.acme.workers.dev': 'https://maxi-editor.acme.workers.dev', // preview URL
+    'docs.maxieditor.dev': 'https://maxieditor.dev',
+    'localhost': 'http://127.0.0.1:8151'
+  };
+  for (const [hostname, site] of Object.entries(cases)) {
+    expect(await page.evaluate(h => window.maxiDocs.siteUrlFor({ hostname: h }), hostname), hostname).toBe(site);
+  }
+});

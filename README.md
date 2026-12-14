@@ -41,10 +41,13 @@ npm run deploy
 
 The docs are then at `https://maxi-editor-docs.<your-subdomain>.workers.dev`. Paths that aren't files (`/forms`, `/api`) are served `index.html` (`not_found_handling: "single-page-application"`), and the renderer shows the page.
 
+### Link to the website
+
+The "Website" link works out the website's address from the docs site's own, so nothing needs editing after a deploy: `maxi-editor-docs.<account>.workers.dev` links to `maxi-editor.<account>.workers.dev`, `docs.example.com` to `example.com`, and `127.0.0.1` (`npm run dev`) to `http://127.0.0.1:8151`. This relies on the Workers being named `maxi-editor-docs` and `maxi-editor` in the same Cloudflare account; otherwise set `SITE_URL` at the top of `assets/docs.js`.
+
 ### After the first deploy
 
-1. In `index.html`, point the "Website" link (`#siteLink`) at the website's address.
-2. In `index.html`, make `og:image` absolute: social networks don't accept relative image URLs.
+In `index.html`, make `og:image` absolute: social networks don't accept relative image URLs.
 
 ## Credits
 
