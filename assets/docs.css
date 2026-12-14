@@ -577,6 +577,13 @@ img {
   border-bottom: 1px solid var(--border);
   vertical-align: top;
 }
+/* Names in a table's first column (options, skills, attributes) stay on
+   one line where there's room; on phones they wrap rather than scroll */
+@media (min-width: 720px) {
+  .prose td:first-child code {
+    white-space: nowrap;
+  }
+}
 .prose thead th {
   background: var(--surface);
   font-weight: 600;

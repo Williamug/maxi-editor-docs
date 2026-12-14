@@ -47,6 +47,12 @@
           "slug": "frameworks",
           "file": "content/FRAMEWORKS.md",
           "description": "Components for React, Vue and Svelte, with Next.js, Nuxt and SvelteKit."
+        },
+        {
+          "title": "AI coding agents",
+          "slug": "ai-agents",
+          "file": "content/AI_AGENTS.md",
+          "description": "Agent skills for Claude Code, Cursor, Codex and others, with Laravel Boost, npx skills or a manual copy."
         }
       ]
     },
