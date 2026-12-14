@@ -207,8 +207,10 @@
 
     // Scroll to hash target or top.
     const target = hash && $(hash, article);
-    if (target) target.scrollIntoView();
-    else window.scrollTo({ top: 0, behavior: "auto" });
+    if (target) {
+      target.scrollIntoView();
+      keepInView(target, article);
+    } else window.scrollTo({ top: 0, behavior: "auto" });
 
     updateProgress();
   }
@@ -250,6 +252,28 @@
         a.setAttribute("href", REPO_FILES_BASE + href.slice(3));
       }
     });
+  }
+
+  // Content above a deep-linked heading can still grow after the first
+  // scroll (web fonts, code highlighting, images). Keep the heading in place
+  // for a moment, unless the reader starts scrolling.
+  function keepInView(target, article) {
+    if (typeof ResizeObserver === "undefined") return;
+    const events = ["wheel", "touchstart", "keydown", "mousedown"];
+    let done = false;
+    const stop = () => {
+      if (done) return;
+      done = true;
+      observer.disconnect();
+      events.forEach((e) => window.removeEventListener(e, stop, true));
+    };
+    const observer = new ResizeObserver(() => {
+      if (!done && target.isConnected) target.scrollIntoView();
+    });
+    observer.observe(article);
+    events.forEach((e) => window.addEventListener(e, stop, { capture: true, passive: true }));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!done) target.scrollIntoView(); });
+    setTimeout(stop, 3000);
   }
 
   function enhance(article, page) {
